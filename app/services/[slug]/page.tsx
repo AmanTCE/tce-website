@@ -10,6 +10,7 @@ import Approach from "@/components/Approach";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { ArrowRight, ArrowUpRight } from "@/components/Arrow";
 import { servicePages, getServicePage } from "@/content/servicePages";
 import { coreServices, growthCapabilities } from "@/content/services";
@@ -67,6 +68,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <SmartLink href={`/contact?service=${s.enquire}`} className="btn">
                 Get a quote <ArrowUpRight />
               </SmartLink>
+              <WhatsAppButton topic={s.name.toLowerCase()} />
               <SmartLink href="/work" className="btn btn-ghost">
                 See our work <ArrowRight />
               </SmartLink>
@@ -226,7 +228,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </nav>
 
-      <CtaBand />
+      <CtaBand topic={s.name.toLowerCase()} />
     </main>
   );
 }

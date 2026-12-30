@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SmartLink from "@/components/SmartLink";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import Media from "@/components/Media";
 import Headline from "@/components/Headline";
 import SectionLabel from "@/components/SectionLabel";
@@ -84,6 +85,7 @@ export default function HomePage() {
                 <SmartLink href="/contact" className="btn btn-ghost text-white">
                   Let’s Work Together <ArrowUpRight />
                 </SmartLink>
+                <WhatsAppButton className="btn btn-ghost text-white" />
               </div>
             </div>
 

@@ -10,6 +10,7 @@ import Approach from "@/components/Approach";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { ArrowRight, ArrowUpRight } from "@/components/Arrow";
 import { dubaiPages, getDubaiPage } from "@/content/dubai";
 import { getServicePage, servicePages } from "@/content/servicePages";
@@ -44,6 +45,7 @@ export default async function DubaiPage({ params }: { params: Promise<{ slug: st
   const dubai = getArea("dubai")!;
   const base = p.includesFrom ? getServicePage(p.includesFrom) : undefined;
   const cards = (p.services ?? []).map(getServicePage).filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const included = p.includes ?? base?.includes ?? [];
   const others = dubaiPages.filter((o) => o.slug !== p.slug);
   const url = absoluteUrl(path);
   const serviceNode = {
@@ -78,6 +80,7 @@ export default async function DubaiPage({ params }: { params: Promise<{ slug: st
               <SmartLink href={`/contact?service=${p.enquire}`} className="btn">
                 Get a quote <ArrowUpRight />
               </SmartLink>
+              <WhatsAppButton topic={p.name.toLowerCase()} />
               <SmartLink href="/work" className="btn btn-ghost">
                 See our work <ArrowRight />
               </SmartLink>
@@ -113,13 +116,13 @@ export default async function DubaiPage({ params }: { params: Promise<{ slug: st
       {/* What's included, or the services behind a broad page */}
       <section aria-labelledby="included-title" className="section">
         <div className="wrap">
-          <SectionLabel>{base ? "What’s included" : "What we do"}</SectionLabel>
+          <SectionLabel>{base || p.includes ? "What’s included" : "What we do"}</SectionLabel>
           <h2 id="included-title" className="display display-md reveal mt-8 max-w-4xl">
-            {base ? `${base.name} in Dubai, end to end.` : "Every part of your digital marketing, in one place."}
+            {p.includesTitle ?? (base ? `${base.name} in Dubai, end to end.` : "Every part of your digital marketing, in one place.")}
           </h2>
-          {base ? (
-            <ul className={`mt-14 grid border-l border-t border-ink/15 sm:grid-cols-2 ${base.includes.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-              {base.includes.map((it, i) => (
+          {base || p.includes ? (
+            <ul className={`mt-14 grid border-l border-t border-ink/15 sm:grid-cols-2 ${included.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+              {included.map((it, i) => (
                 <li key={it.title} className="reveal border-b border-r border-ink/15 p-7 md:p-9" style={d((i % 3) * 80)}>
                   <h3 className="display text-[clamp(1.2rem,1.8vw,1.6rem)]">{it.title}</h3>
                   <p className="mt-3 text-charcoal">{it.body}</p>
@@ -178,7 +181,7 @@ export default async function DubaiPage({ params }: { params: Promise<{ slug: st
           </ul>
         </div>
         <div className="wrap mt-20">
-          <ClientStrip />
+          {!p.hideClients && <ClientStrip />}
         </div>
       </section>
 
@@ -235,7 +238,7 @@ export default async function DubaiPage({ params }: { params: Promise<{ slug: st
         </div>
       </nav>
 
-      <CtaBand />
+      <CtaBand topic={p.name.toLowerCase()} />
     </main>
   );
 }
